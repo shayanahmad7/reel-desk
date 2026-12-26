@@ -10,7 +10,7 @@ app="$work/Reel Desk.app"
 res="$app/Contents/Resources"
 mkdir -p "$app/Contents/MacOS" "$res" "$work/Desk.iconset"
 cp Support/Info.plist "$app/Contents/"
-cp docs/fonts/{Atkinson-Medium.ttf,Atkinson-OFL.txt} "$res/"
+cp site/fonts/{Atkinson-Medium.ttf,Atkinson-OFL.txt} "$res/"
 for arch in arm64 x86_64; do
     xcrun swiftc -swift-version 5 -target "$arch-apple-macos14.0" -O -file-prefix-map "$PWD"=. Sources/*.swift -o "$work/$arch"
 done

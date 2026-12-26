@@ -13,3 +13,5 @@ dist/
 *.key
 *.pem
 .env*
+
+.vercel/

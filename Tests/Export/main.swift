@@ -4,7 +4,7 @@ import AppKit
 let base = URL(fileURLWithPath: CommandLine.arguments[1], isDirectory: true)
 let movie = base.appendingPathComponent("take.mov")
 let srtFile = base.appendingPathComponent("sample.srt")
-let font = URL(fileURLWithPath: "docs/fonts/Atkinson-Medium.ttf")
+let font = URL(fileURLWithPath: "site/fonts/Atkinson-Medium.ttf")
 CTFontManagerRegisterFontsForURL(font as CFURL, .process, nil)
 guard NSFont(name: "AtkinsonHyperlegibleNext-Medium", size: 54) != nil else {
   throw Issue("Missing typeface")

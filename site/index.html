@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A free Mac camera for vertical video. Preview the 9:16 crop, record a take and add subtitles locally. Try the viewfinder demo.">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f8f7f2">
+<title>Reel Desk — A vertical camera for Mac</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" href="fonts/BarlowCondensed-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+</head>
+<body>
+<header><a href="./" aria-label="Reel Desk home"><img width="40" height="40" src="mark.svg" alt=""></a>
+<nav aria-label="Main"><a href="#install">Installation</a><a href="https://github.com/shayanahmad7/reel-desk">GitHub ↗</a></nav>
+</header>
+<main>
+<section class="hero" aria-labelledby="name">
+<div class="copy">
+<h1 id="name">Reel Desk</h1>
+<p>Record vertical video on your Mac. See exactly what fits in the frame, then add captions before you share.</p>
+<a class="download" href="https://github.com/shayanahmad7/reel-desk/releases/latest/download/Reel-Desk-Mac.zip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v14m-6-6 6 6 6-6M3 17v5h18v-5"/></svg>Download for Mac</a>
+<small>Free · macOS 14+ · Apple silicon and Intel</small>
+<a class="notice" href="#install">First time opening the app?</a>
+</div>
+<fieldset class="demo">
+<legend class="sr">Try the viewfinder demo. Use the arrow keys to change views.</legend>
+<input class="sr" type="radio" id="wide" name="demo" checked>
+<input class="sr" type="radio" id="guides" name="demo">
+<input class="sr" type="radio" id="record" name="demo">
+<input class="sr" type="radio" id="captions" name="demo">
+<div class="window">
+<div class="titlebar" aria-hidden="true"><i></i><span>Reel Desk</span></div>
+<div class="stage">
+<img class="wide" src="wide.webp" fetchpriority="high" width="1700" height="1280" alt="Reel Desk dims the area outside a 9:16 frame around a waterfall.">
+<img class="guides" src="guides.webp" width="1700" height="1280" alt="The vertical shot with a grid and space marked for subtitles.">
+<img class="record" src="recording.webp" width="1700" height="1280" alt="Reel Desk recording the vertical area with its audio meter and stop button.">
+<img class="captions" src="output.webp" width="1080" height="1920" alt="The exported portrait video reads ‘This is Skógafoss, in Iceland.’">
+</div>
+</div>
+<div class="steps"><label for="wide">Wide view</label><label for="guides">Guides</label><label for="record">Recording</label><label for="captions">Captions</label></div>
+<div class="detail" aria-live="polite">
+<span class="wide">Only the bright center goes into your 9:16 video.</span>
+<span class="guides">Line up your eyes and leave room for subtitles.</span>
+<span class="record">Press Space to start or stop. The guides stay out of the take.</span>
+<span class="captions">Export a captioned MP4 and an editable subtitle file.</span>
+</div>
+</fieldset>
+</section>
+<section id="install">
+<h2>First launch</h2>
+<div>
+<p>Reel Desk 1.0 is locally signed and hasn’t been notarized by Apple. Check the <a href="https://github.com/shayanahmad7/reel-desk/releases/latest">release and checksum</a> before opening. You can also <a href="https://github.com/shayanahmad7/reel-desk#build-from-source">build from source</a>.</p>
+<ol>
+<li>Unzip the download. Drag Reel Desk into Applications and open it.</li>
+<li>If macOS can’t verify the developer, follow <a href="https://support.apple.com/en-us/102445">Apple’s instructions</a> only if you trust the download. Keep Gatekeeper enabled.</li>
+<li>Choose <b>Start camera</b> and allow camera and mic access. Press <kbd>Space</kbd> to start the countdown. Press it again to stop.</li>
+</ol>
+<p>Your takes stay in Movies → Reel Desk. For captions, use on-device US English recognition where available or import an SRT file.</p>
+</div>
+</section>
+</main>
+<footer><span>Demo photo by <a href="https://commons.wikimedia.org/wiki/File:Skogafoss_Waterfall,_Iceland_(Unsplash).jpg">Jed Dela Cruz</a></span><a href="https://github.com/shayanahmad7/reel-desk#privacy">Privacy</a><a href="https://github.com/shayanahmad7/reel-desk/issues">Support ↗</a></footer>
+</body>
+</html>

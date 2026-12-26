@@ -2,11 +2,11 @@
 
 Record a vertical video from your Mac. See the 9:16 crop while you talk, check the take, then add captions on the same device.
 
-**[Download for Mac](https://github.com/shayanahmad7/reel-desk/releases/latest/download/Reel-Desk-Mac.zip)**　·　[First launch](#install)　·　[Release notes and checksum](https://github.com/shayanahmad7/reel-desk/releases/latest)　·　[Website](https://shayanahmad7.github.io/reel-desk/)
+**[Download for Mac](https://github.com/shayanahmad7/reel-desk/releases/latest/download/Reel-Desk-Mac.zip)**　·　[First launch](#install)　·　[Release notes and checksum](https://github.com/shayanahmad7/reel-desk/releases/latest)　·　[Website](https://reeldesk-mac.vercel.app/)
 
 macOS 14 or later · Apple silicon and Intel · Free to use
 
-[![Reel Desk landing page showing how a vertical frame fits within a wide view](Support/Preview.jpg)](https://shayanahmad7.github.io/reel-desk/)
+[![Reel Desk in Wide view with a waterfall inside the recorded frame](site/wide.webp)](https://reeldesk-mac.vercel.app/)
 
 ## Install
 
@@ -44,7 +44,7 @@ Each export gets a new folder with **Review.mp4** and **Captions.srt**. The MP4 
 
 ## Privacy
 
-The camera and mic start off. Reel Desk uses the macOS App Sandbox and hardened runtime. The app has no network entitlement, analytics or automatic uploads. The sandbox allows camera and audio input with consent, read/write access to Movies, and read access to files you select. The optional recognition request requires on-device processing. The website is a separate static page hosted by GitHub Pages.
+The camera and mic start off. Reel Desk uses the macOS App Sandbox and hardened runtime. The app has no network entitlement, analytics or automatic uploads. The sandbox allows camera and audio input with consent, read/write access to Movies, and read access to files you select. The optional recognition request requires on-device processing. The website is a separate static page hosted on Vercel. Its demo uses sample images and never opens the camera or microphone.
 
 - `~/Movies/Reel Desk/Takes/` holds originals.
 - `~/Movies/Reel Desk/Edits/` holds captioned copies and subtitles.
@@ -77,6 +77,6 @@ The first test encodes two minutes through the recording path and checks all 3,6
 
 ## Credits and use
 
-The [Atkinson Hyperlegible Next](docs/fonts/Atkinson-OFL.txt) medium instance and [Barlow Condensed](docs/fonts/Barlow-OFL.txt) semibold font are distributed under the SIL Open Font License. The site uses an AI-generated demonstration portrait. The preview illustrates the crop.
+The [Atkinson Hyperlegible Next](site/fonts/Atkinson-OFL.txt) medium instance and [Barlow Condensed](site/fonts/Barlow-OFL.txt) semibold font are distributed under the SIL Open Font License. The site shows the SwiftUI viewfinder with [a CC0 photograph of Skógafoss by Jed Dela Cruz](https://commons.wikimedia.org/wiki/File:Skogafoss_Waterfall,_Iceland_(Unsplash).jpg) as sample input. [Try the four demo views](https://reeldesk-mac.vercel.app/).
 
 Copyright © 2026 shayanahmad7. You may download, build and run Reel Desk for free, including for commercial videos. You retain the rights to your own footage. Other rights in the app and source are reserved. The app is provided as is, without warranty.
