@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="A free Mac camera for vertical video. Preview the 9:16 crop, record a take and add subtitles locally. Try the viewfinder demo.">
+<meta name="description" content="Film yourself with your MacBook camera. Preview the 9:16 frame, record a Reel and add captions on your Mac.">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f8f7f2">
 <title>Reel Desk — A vertical camera for Mac</title>
 <link rel="icon" href="mark.svg">
 <link rel="stylesheet" href="style.css">
 <link rel="preload" href="fonts/BarlowCondensed-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+<script defer src="demo.js"></script>
 </head>
 <body>
 <header><a href="./" aria-label="Reel Desk home"><img width="40" height="40" src="mark.svg" alt=""></a>
@@ -19,7 +20,7 @@
 <section class="hero" aria-labelledby="name">
 <div class="copy">
 <h1 id="name">Reel Desk</h1>
-<p>Record vertical video on your Mac. See exactly what fits in the frame, then add captions before you share.</p>
+<p>Film yourself on your MacBook. Frame your Reel in 9:16, hit Space to record, then add captions.</p>
 <a class="download" href="https://github.com/shayanahmad7/reel-desk/releases/latest/download/Reel-Desk-Mac.zip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v14m-6-6 6 6 6-6M3 17v5h18v-5"/></svg>Download for Mac</a>
 <small>Free · macOS 14+ · Apple silicon and Intel</small>
 <a class="notice" href="#install">First time opening the app?</a>
@@ -30,21 +31,28 @@
 <input class="sr" type="radio" id="guides" name="demo">
 <input class="sr" type="radio" id="record" name="demo">
 <input class="sr" type="radio" id="captions" name="demo">
+<div class="laptop">
 <div class="window">
 <div class="titlebar" aria-hidden="true"><i></i><span>Reel Desk</span></div>
 <div class="stage">
-<img class="wide" src="wide.webp" fetchpriority="high" width="1700" height="1280" alt="Reel Desk dims the area outside a 9:16 frame around a waterfall.">
-<img class="guides" src="guides.webp" width="1700" height="1280" alt="The vertical shot with a grid and space marked for subtitles.">
-<img class="record" src="recording.webp" width="1700" height="1280" alt="Reel Desk recording the vertical area with its audio meter and stop button.">
-<img class="captions" src="output.webp" width="1080" height="1920" alt="The exported portrait video reads ‘This is Skógafoss, in Iceland.’">
+<video muted loop playsinline preload="metadata" poster="desk-still.webp" width="1276" height="960" aria-label="Silent demo of a man talking to his laptop camera, centered in the vertical frame.">
+<source src="desk-demo.mp4" type="video/mp4">
+</video>
+<span class="wide ratio" aria-hidden="true">9:16</span>
+<img class="guides" src="guides-controls.webp" width="1700" height="1280" alt="Framing grid with the caption area marked below the speaker’s face.">
+<img class="record" src="recording-controls.webp" width="1700" height="1280" alt="Simulated recording with a stop button and microphone level.">
+<span class="record timer" aria-hidden="true">00:00</span>
+<span class="captions words" aria-hidden="true">What makes a<br>lesson stick?</span>
+<button class="trigger" hidden type="button" aria-label="Simulate recording"></button>
 </div>
 </div>
-<div class="steps"><label for="wide">Wide view</label><label for="guides">Guides</label><label for="record">Recording</label><label for="captions">Captions</label></div>
+</div>
+<div class="steps"><button type="button" class="motion" aria-label="Play demo" hidden><svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 3L17 10 5 17Z"/></svg></button><label for="wide">Wide view</label><label for="guides">Guides</label><label for="record">Recording</label><label for="captions">Captions</label></div>
 <div class="detail" aria-live="polite">
-<span class="wide">Only the bright center goes into your 9:16 video.</span>
+<span class="wide">Keep your face in the bright area. The sides stay out of your Reel.</span>
 <span class="guides">Line up your eyes and leave room for subtitles.</span>
-<span class="record">Press Space to start or stop. The guides stay out of the take.</span>
-<span class="captions">Export a captioned MP4 and an editable subtitle file.</span>
+<span class="record">The timer starts as you speak. Press Space again to save your take.</span>
+<span class="captions">Sample captions sit below your face. Edit the wording in the SRT file.</span>
 </div>
 </fieldset>
 </section>
@@ -61,6 +69,6 @@
 </div>
 </section>
 </main>
-<footer><span>Demo photo by <a href="https://commons.wikimedia.org/wiki/File:Skogafoss_Waterfall,_Iceland_(Unsplash).jpg">Jed Dela Cruz</a></span><a href="https://github.com/shayanahmad7/reel-desk#privacy">Privacy</a><a href="https://github.com/shayanahmad7/reel-desk/issues">Support ↗</a></footer>
+<footer><span>Demo footage via <a href="https://mixkit.co/free-stock-video/guy-facing-in-the-middle-of-a-video-call-on-10457/">Mixkit</a></span><a href="https://github.com/shayanahmad7/reel-desk#privacy">Privacy</a><a href="https://github.com/shayanahmad7/reel-desk/issues">Support ↗</a></footer>
 </body>
 </html>

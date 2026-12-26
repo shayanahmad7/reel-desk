@@ -15,3 +15,6 @@ dist/
 .env*
 
 .vercel/
+
+# The public, silent product demo is the only tracked movie.
+!site/desk-demo.mp4
