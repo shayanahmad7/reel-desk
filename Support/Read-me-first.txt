@@ -1,0 +1,19 @@
+Reel Desk 1.0.0 for Mac
+macOS 14 or later · Apple silicon and Intel
+
+Get releases from https://github.com/shayanahmad7/reel-desk/releases
+Verify the ZIP checksum against the release page before use.
+
+This app is ad-hoc signed. It has no Developer ID signature or Apple
+notarization. macOS may block it. If you trust the source, review Apple's
+instructions at https://support.apple.com/en-us/102445. Leave Gatekeeper
+enabled. You can also review the code and build the app yourself.
+
+Drag Reel Desk to Applications. Open it and choose Start camera.
+Allow camera and mic access when asked. Keep your face inside the bright
+area. Press Space to start the countdown and press Space again to stop.
+
+Movies/Reel Desk/Takes contains your recordings. Use Caption to make
+a separate MP4 and subtitle file in Movies/Reel Desk/Edits.
+On-device recognition depends on US English speech support. You can
+instead choose an SRT file. Check every draft before sharing.
