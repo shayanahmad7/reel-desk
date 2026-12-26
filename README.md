@@ -6,7 +6,7 @@ Record yourself with your MacBook camera. Check the vertical crop while you talk
 
 macOS 14 or later · Apple silicon and Intel · Free to use
 
-[![A speaker at his laptop, centered in the bright 9:16 recording area in Reel Desk](site/viewfinder.webp)](https://reeldesk-mac.vercel.app/)
+[![A speaker at his laptop, centered in the bright 9:16 recording area in Reel Desk](site/viewfinder.webp?v=2)](https://reeldesk-mac.vercel.app/)
 
 ## Install
 
