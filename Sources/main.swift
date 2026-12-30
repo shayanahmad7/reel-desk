@@ -46,7 +46,8 @@ final class Delegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     window.backgroundColor = .black
     camera.window = window
     window.contentView = screen
-    window.title = "Reel Desk"
+    window.title =
+      Bundle.main.object(forInfoDictionaryKey: "CFBundleName") as? String ?? "Reel Desk"
     window.delegate = self
     window.collectionBehavior = [.fullScreenPrimary]
     window.contentMinSize = NSSize(width: 680, height: 540)

@@ -1,0 +1,10 @@
+
+Reel Desk AI has the hardened runtime and runs outside App Sandbox
+to launch an OpenAI-signed Codex client. For the sandboxed edition,
+download Reel-Desk-Mac.zip instead.
+
+Choose Set up ChatGPT captions to check your Codex login. After
+recording, choose Caption and then ChatGPT via Codex. Confirm the
+account and audio before sending. This uses your plan allowance or
+credits. Audio support varies by account and Codex version.
+https://github.com/shayanahmad7/reel-desk#chatgpt-captions

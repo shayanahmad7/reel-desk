@@ -1,4 +1,4 @@
-Reel Desk 1.0.0 for Mac
+Reel Desk 1.1.0 for Mac
 macOS 14 or later · Apple silicon and Intel
 
 Get releases from https://github.com/shayanahmad7/reel-desk/releases
@@ -17,3 +17,9 @@ Movies/Reel Desk/Takes contains your recordings. Use Caption to make
 a separate MP4 and subtitle file in Movies/Reel Desk/Edits.
 On-device recognition depends on US English speech support. You can
 instead choose an SRT file. Check every draft before sharing.
+
+Optional AI captions
+Both editions can prepare an audio file for you to attach in Gemini
+or another app. Only share recordings you have permission to send.
+Your provider's privacy rules and usage limits apply. Review captions
+before export. Choose Paste SRT if you already have a transcript.

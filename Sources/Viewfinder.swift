@@ -191,11 +191,22 @@ struct Desk: View {
         VStack(spacing: 18) {
           if m.editing {
             ProgressView()
+            #if CONNECTED
+              if let stop = m.cancelConnection {
+                Button("Cancel") {
+                  m.connectionCancelled = true
+                  stop()
+                }
+              }
+            #endif
           } else {
             Image(systemName: "video").font(.system(size: 38, weight: .light)).foregroundStyle(
               .secondary)
             Button(m.cameraDenied ? "Allow camera access" : "Start camera", action: click)
               .controlSize(.large).buttonStyle(.borderedProminent)
+            #if CONNECTED
+              Button("Set up ChatGPT captions…") { m.setupAccount() }.buttonStyle(.link)
+            #endif
           }
           if m.status.isEmpty && m.issue.isEmpty {
             Text("9:16   ·   1080 × 1920").font(.callout).foregroundStyle(.secondary)

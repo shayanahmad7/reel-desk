@@ -75,9 +75,12 @@ private final class Overlay: @unchecked Sendable {
     } catch { request.finish(with: error) }
   }
 }
-func exportTake(_ source: URL, cues: [Cue], duration: Double, folder: URL? = nil) async throws
-  -> URL
-{
+func checkCaptionFit(_ cues: [Cue]) throws {
+  for cue in cues {
+    _ = try autoreleasepool { try captionImage(cue.text) }
+  }
+}
+func checkVideoSize(_ source: URL) async throws {
   let asset = AVURLAsset(url: source)
   guard let track = try await asset.loadTracks(withMediaType: .video).first else {
     throw Issue("No video track found.")
@@ -88,6 +91,12 @@ func exportTake(_ source: URL, cues: [Cue], duration: Double, folder: URL? = nil
   guard bounds.width == 1080, bounds.height == 1920 else {
     throw Issue("Choose a 1080 × 1920 Reel Desk take for caption export.")
   }
+}
+func exportTake(_ source: URL, cues: [Cue], duration: Double, folder: URL? = nil) async throws
+  -> URL
+{
+  try await checkVideoSize(source)
+  let asset = AVURLAsset(url: source)
   if folder == nil { try prepareFolders() }
   let parent = folder ?? edits
   guard

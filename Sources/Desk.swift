@@ -34,6 +34,10 @@ final class Camera: ObservableObject, @unchecked Sendable {
   @Published var meter = 0.0
   @Published var last: URL?
   @Published var player: AVPlayer?
+  #if CONNECTED
+  @Published var cancelConnection: (() -> Void)?
+  var connectionCancelled = false
+  #endif
   @Published var editing = false
   @Published var testing = false
   @Published var heard = false
@@ -367,44 +371,5 @@ final class Camera: ObservableObject, @unchecked Sendable {
     panel.directoryURL = takes
     panel.prompt = "Open"
     if panel.runModal() == .OK, let url = panel.url { review(url) }
-  }
-  func caption() {
-    guard let url = last, !busy else { return }
-    let menu = NSAlert()
-    menu.messageText = "Caption a take"
-    menu.informativeText =
-      "Use on-device US English speech recognition or choose a UTF-8 subtitle file. Each export creates a new MP4 and SRT in Movies/Reel Desk/Edits."
-    menu.addButton(withTitle: "Auto captions")
-    menu.addButton(withTitle: "Choose SRT…")
-    menu.addButton(withTitle: "Cancel")
-    var manual: URL?
-    switch menu.runModal() {
-    case .alertFirstButtonReturn: break
-    case .alertSecondButtonReturn:
-      let panel = NSOpenPanel()
-      panel.allowedContentTypes = [UTType(filenameExtension: "srt") ?? .plainText]
-      guard panel.runModal() == .OK, let file = panel.url else { return }
-      manual = file
-    default: return
-    }
-    off()
-    editing = true
-    status = "Making captions on this Mac…"
-    Task { @MainActor in
-      defer { editing = false }
-      do {
-        let length = try await movieLength(url)
-        let cues: [Cue]
-        if let manual {
-          cues = try readSRT(manual, duration: length)
-        } else {
-          cues = try await transcribe(url, duration: length)
-        }
-        status = "Rendering the captioned video…"
-        let output = try await exportTake(url, cues: cues, duration: length)
-        status = "Draft saved. Review the words and timing before sharing."
-        NSWorkspace.shared.activateFileViewerSelecting([output])
-      } catch { status = error.localizedDescription }
-    }
   }
 }

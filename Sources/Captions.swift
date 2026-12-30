@@ -50,6 +50,11 @@ func readSRT(_ file: URL, duration: Double) throws -> [Cue] {
   guard let data = try handle.read(upToCount: 262145), data.count <= 262144,
     let text = String(data: data, encoding: .utf8)
   else { throw invalid }
+  return try parseSRT(text, duration: duration)
+}
+func parseSRT(_ text: String, duration: Double) throws -> [Cue] {
+  let invalid = Issue("Use a UTF-8 SRT with short, non-overlapping cues inside this video.")
+  guard text.utf8.count <= 262144 else { throw invalid }
   func time(_ raw: String) throws -> Double {
     let parts = raw.trimmingCharacters(in: .whitespaces).components(
       separatedBy: CharacterSet(charactersIn: ":,"))
